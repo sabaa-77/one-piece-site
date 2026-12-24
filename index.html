@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ქვიზი</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form>
+<main class="quiz">
+<section id="p0" class="page"><h1>ქვიზი: 10 კითხვა</h1><p class="info">რაც უფრო სწრაფად უპასუხებ, მით მეტ ქულას მიიღებ (მაქს. 1000 თითო კითხვაზე)</p>
+<input type="radio" name="start" id="start" class="pick">
+<label class="next" for="start">დაწყება</label></section>
+
+<section id="p1" class="page">
+<div class="top"><span>კითხვა 1 / 10</span><span class="time"></span></div>
+<h1>რა ქვია ჩვენ მასწავლებელს?</h1>
+<input type="radio" name="q1" id="q1a0" class="pick bad">
+<label class="answer" for="q1a0">მარიამი</label>
+<input type="radio" name="q1" id="q1a1" class="pick bad">
+<label class="answer" for="q1a1">თამარი</label>
+<input type="radio" name="q1" id="q1a2" class="pick right">
+<label class="answer" for="q1a2">ელისაბედი</label>
+<input type="radio" name="q1" id="q1a3" class="pick bad">
+<label class="answer" for="q1a3">ნათია</label>
+<div class="rating"><b class="r1">PERFECT</b><b class="r2">GREAT</b><b class="r3">GOOD</b><b class="r4">NORMAL</b></div>
+<p class="timeout">დრო ამოიწურა</p>
+<div class="pts"></div>
+<input type="radio" name="q1" id="q1skip" class="pick skip">
+<label class="next" for="q1skip">შემდეგი</label>
+</section>
+
+<section id="p2" class="page">
+<div class="top"><span>კითხვა 2 / 10</span><span class="time"></span></div>
+<h1>ვინაა ყველაზე ახალგაზრდა?</h1>
+<input type="radio" name="q2" id="q2a0" class="pick bad">
+<label class="answer" for="q2a0">ლუკა</label>
+<input type="radio" name="q2" id="q2a1" class="pick right">
+<label class="answer" for="q2a1">საბა</label>
+<input type="radio" name="q2" id="q2a2" class="pick bad">
+<label class="answer" for="q2a2">გიორგი</label>
+<input type="radio" name="q2" id="q2a3" class="pick bad">
+<label class="answer" for="q2a3">დათო</label>
+<div class="rating"><b class="r1">PERFECT</b><b class="r2">GREAT</b><b class="r3">GOOD</b><b class="r4">NORMAL</b></div>
+<p class="timeout">დრო ამოიწურა</p>
+<div class="pts"></div>
+<input type="radio" name="q2" id="q2skip" class="pick skip">
+<label class="next" for="q2skip">შემდეგი</label>
+</section>
+
+<section id="p3" class="page">
+<div class="top"><span>კითხვა 3 / 10</span><span class="time"></span></div>
+<h1>რა ქვია ქუჯაიძეს?</h1>
+<input type="radio" name="q3" id="q3a0" class="pick bad">
+<label class="answer" for="q3a0">გიორგი</label>
+<input type="radio" name="q3" id="q3a1" class="pick bad">
+<label class="answer" for="q3a1">ლევანი</label>
+<input type="radio" name="q3" id="q3a2" class="pick bad">
+<label class="answer" for="q3a2">სანდრო</label>
+<input type="radio" name="q3" id="q3a3" class="pick right">
+<label class="answer" for="q3a3">ნიკა</label>
+<div class="rating"><b class="r1">PERFECT</b><b class="r2">GREAT</b><b class="r3">GOOD</b><b class="r4">NORMAL</b></div>
+<p class="timeout">დრო ამოიწურა</p>
+<div class="pts"></div>
+<input type="radio" name="q3" id="q3skip" class="pick skip">
+<label class="next" for="q3skip">შემდეგი</label>
+</section>
+
+<section id="p4" class="page">
+<div class="top"><span>კითხვა 4 / 10</span><span class="time"></span></div>
+<h1>საბა მაგარია?</h1>
+<input type="radio" name="q4" id="q4a0" class="pick right">
+<label class="answer" for="q4a0">კი</label>
+<input type="radio" name="q4" id="q4a1" class="pick bad">
+<label class="answer" for="q4a1">არა</label>
+<div class="rating"><b class="r1">PERFECT</b><b class="r2">GREAT</b><b class="r3">GOOD</b><b class="r4">NORMAL</b></div>
+<p class="timeout">დრო ამოიწურა</p>
+<div class="pts"></div>
+<input type="radio" name="q4" id="q4skip" class="pick skip">
+<label class="next" for="q4skip">შემდეგი</label>
+</section>
+
+<section id="p5" class="page">
+<div class="top"><span>კითხვა 5 / 10</span><span class="time"></span></div>
+<h1>რა ქვია ჩემ პატარა დას?</h1>
+<input type="radio" name="q5" id="q5a0" class="pick right">
+<label class="answer" for="q5a0">ელენე</label>
+<input type="radio" name="q5" id="q5a1" class="pick bad">
+<label class="answer" for="q5a1">ანა</label>
+<input type="radio" name="q5" id="q5a2" class="pick bad">
+<label class="answer" for="q5a2">ნინო</label>
+<input type="radio" name="q5" id="q5a3" class="pick bad">
+<label class="answer" for="q5a3">სალომე</label>
+<div class="rating"><b class="r1">PERFECT</b><b class="r2">GREAT</b><b class="r3">GOOD</b><b class="r4">NORMAL</b></div>
+<p class="timeout">დრო ამოიწურა</p>
+<div class="pts"></div>
+<input type="radio" name="q5" id="q5skip" class="pick skip">
+<label class="next" for="q5skip">შემდეგი</label>
+</section>
+
+<section id="p6" class="page">
+<div class="top"><span>კითხვა 6 / 10</span><span class="time"></span></div>
+<h1>რომელია საქართველოს დედაქალაქი?</h1>
+<input type="radio" name="q6" id="q6a0" class="pick bad">
+<label class="answer" for="q6a0">ქუთაისი</label>
+<input type="radio" name="q6" id="q6a1" class="pick right">
+<label class="answer" for="q6a1">თბილისი</label>
+<input type="radio" name="q6" id="q6a2" class="pick bad">
+<label class="answer" for="q6a2">ბათუმი</label>
+<input type="radio" name="q6" id="q6a3" class="pick bad">
+<label class="answer" for="q6a3">რუსთავი</label>
+<div class="rating"><b class="r1">PERFECT</b><b class="r2">GREAT</b><b class="r3">GOOD</b><b class="r4">NORMAL</b></div>
+<p class="timeout">დრო ამოიწურა</p>
+<div class="pts"></div>
+<input type="radio" name="q6" id="q6skip" class="pick skip">
+<label class="next" for="q6skip">შემდეგი</label>
+</section>
+
+<section id="p7" class="page">
+<div class="top"><span>კითხვა 7 / 10</span><span class="time"></span></div>
+<h1>რამდენი პრეზიდენტი ჰყავდა საქართველოს?</h1>
+<input type="radio" name="q7" id="q7a0" class="pick bad">
+<label class="answer" for="q7a0">4</label>
+<input type="radio" name="q7" id="q7a1" class="pick bad">
+<label class="answer" for="q7a1">5</label>
+<input type="radio" name="q7" id="q7a2" class="pick right">
+<label class="answer" for="q7a2">6</label>
+<input type="radio" name="q7" id="q7a3" class="pick bad">
+<label class="answer" for="q7a3">7</label>
+<div class="rating"><b class="r1">PERFECT</b><b class="r2">GREAT</b><b class="r3">GOOD</b><b class="r4">NORMAL</b></div>
+<p class="timeout">დრო ამოიწურა</p>
+<div class="pts"></div>
+<input type="radio" name="q7" id="q7skip" class="pick skip">
+<label class="next" for="q7skip">შემდეგი</label>
+</section>
+
+<section id="p8" class="page">
+<div class="top"><span>კითხვა 8 / 10</span><span class="time"></span></div>
+<h1>რომელმა ქვეყანამ გამოიგონა ფურცელი პირველად?</h1>
+<input type="radio" name="q8" id="q8a0" class="pick bad">
+<label class="answer" for="q8a0">ეგვიპტე</label>
+<input type="radio" name="q8" id="q8a1" class="pick bad">
+<label class="answer" for="q8a1">ინდოეთი</label>
+<input type="radio" name="q8" id="q8a2" class="pick right">
+<label class="answer" for="q8a2">ჩინეთი</label>
+<input type="radio" name="q8" id="q8a3" class="pick bad">
+<label class="answer" for="q8a3">საბერძნეთი</label>
+<div class="rating"><b class="r1">PERFECT</b><b class="r2">GREAT</b><b class="r3">GOOD</b><b class="r4">NORMAL</b></div>
+<p class="timeout">დრო ამოიწურა</p>
+<div class="pts"></div>
+<input type="radio" name="q8" id="q8skip" class="pick skip">
+<label class="next" for="q8skip">შემდეგი</label>
+</section>
+
+<section id="p9" class="page">
+<div class="top"><span>კითხვა 9 / 10</span><span class="time"></span></div>
+<h1>როდის გამოვიდა Roblox?</h1>
+<input type="radio" name="q9" id="q9a0" class="pick right">
+<label class="answer" for="q9a0">2006</label>
+<input type="radio" name="q9" id="q9a1" class="pick bad">
+<label class="answer" for="q9a1">2009</label>
+<input type="radio" name="q9" id="q9a2" class="pick bad">
+<label class="answer" for="q9a2">2011</label>
+<input type="radio" name="q9" id="q9a3" class="pick bad">
+<label class="answer" for="q9a3">2015</label>
+<div class="rating"><b class="r1">PERFECT</b><b class="r2">GREAT</b><b class="r3">GOOD</b><b class="r4">NORMAL</b></div>
+<p class="timeout">დრო ამოიწურა</p>
+<div class="pts"></div>
+<input type="radio" name="q9" id="q9skip" class="pick skip">
+<label class="next" for="q9skip">შემდეგი</label>
+</section>
+
+<section id="p10" class="page">
+<div class="top"><span>კითხვა 10 / 10</span><span class="time"></span></div>
+<h1>რომელი კუთხეა ყველაზე მაგარი?</h1>
+<input type="radio" name="q10" id="q10a0" class="pick right">
+<label class="answer" for="q10a0">იმერეთი</label>
+<input type="radio" name="q10" id="q10a1" class="pick bad">
+<label class="answer" for="q10a1">სვანეთი</label>
+<input type="radio" name="q10" id="q10a2" class="pick bad">
+<label class="answer" for="q10a2">გურია</label>
+<input type="radio" name="q10" id="q10a3" class="pick bad">
+<label class="answer" for="q10a3">სამეგრელო</label>
+<div class="rating"><b class="r1">PERFECT</b><b class="r2">GREAT</b><b class="r3">GOOD</b><b class="r4">NORMAL</b></div>
+<p class="timeout">დრო ამოიწურა</p>
+<div class="pts"></div>
+<input type="radio" name="q10" id="q10skip" class="pick skip">
+<label class="next" for="q10skip">შემდეგი</label>
+</section>
+
+<section id="p11" class="page"><h1>შედეგი</h1><p class="total"></p><p class="info">სწორი პასუხი: <span class="score"></span> / 10</p><button type="reset" class="next">თავიდან დაწყება</button></section>
+</main>
+</form>
+<script>
+// მხოლოდ ხმებისთვის. ხმები ბრაუზერში იქმნება, ფაილები არ სჭირდება
+let audio;
+function play(notes, type) {
+  audio = audio || new AudioContext();
+  audio.resume();
+  notes.forEach((freq, i) => {
+    const o = audio.createOscillator(), g = audio.createGain();
+    const t = audio.currentTime + i * 0.12;
+    o.type = type;
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.2, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+    o.connect(g).connect(audio.destination);
+    o.start(t);
+    o.stop(t + 0.25);
+  });
+}
+document.addEventListener("change", e => {
+  const c = e.target.classList;
+  if (e.target.id === "start") play([440, 660], "sine");
+  else if (c.contains("right")) play([523, 659, 784], "sine");
+  else if (c.contains("bad")) play([220, 150], "sawtooth");
+});
+// დრო ამოიწურა
+document.addEventListener("animationend", e => {
+  if (e.target.classList.contains("timeout")) play([300, 250, 200], "square");
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+@property --t { syntax: "<integer>"; initial-value: 30; inherits: true; }
+@property --p { syntax: "<integer>"; initial-value: 1000; inherits: true; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px; background: linear-gradient(135deg, #16264c, #4b2a7b, #0b6e75) fixed; color: #14213d; font-family: "Noto Sans Georgian", Sylfaen, sans-serif; }
+form { width: 100%; max-width: 620px; counter-reset: score total; }
+.quiz { display: grid; background: #fff; border-radius: 24px; padding: 28px; box-shadow: 0 20px 50px #0006; }
+.pick { position: absolute; opacity: 0; pointer-events: none; }
+.page { grid-area: 1 / 1; visibility: hidden; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-content: start; }
+#p0 { visibility: visible; }
+.top, h1, .rating, .timeout, .next, .pts, .info, .total { grid-column: 1 / -1; }
+.top { display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
+.time { background: #14213d; color: #fff; border-radius: 99px; padding: 6px 16px; }
+h1 { font-size: 1.45rem; margin: 10px 0; text-align: center; }
+.info { margin: 0; text-align: center; }
+.answer { padding: 22px 18px; border-radius: 14px; color: #fff; font-weight: bold; text-align: center; cursor: pointer; background: #2456b3; box-shadow: 0 5px 0 #0003; transition: transform .1s; }
+.answer:hover { transform: translateY(-2px); }
+.answer:nth-of-type(2) { background: #6b3fa0; }
+.answer:nth-of-type(3) { background: #9a5200; }
+.answer:nth-of-type(4) { background: #0b6e75; }
+.pick:focus-visible + .answer, .pick:focus-visible + .next { outline: 3px solid #f4b400; }
+.next { display: block; padding: 15px; border: 0; border-radius: 14px; background: #f4b400; font: inherit; font-weight: bold; text-align: center; cursor: pointer; }
+
+/* სწორი და არასწორი: ფერი და ზოლი */
+.page:has(.pick:checked) .answer { pointer-events: none; }
+.page:has(.pick:checked) .right + .answer { background: #1b7a34; box-shadow: inset 14px 0 0 #3dff7a; }
+.page .bad:checked + .answer { background: #b3261e; box-shadow: inset 14px 0 0 #ff8a80; }
+
+/* ქულები */
+.right:checked { counter-increment: score; }
+.pts { min-height: 1.5em; text-align: center; font-size: 1.5rem; font-weight: bold; counter-reset: got var(--p); visibility: hidden; }
+.page:has(.right:checked) .pts { visibility: inherit; counter-increment: total var(--p); }
+.pts::after { content: "+" counter(got) " ქულა"; }
+.score::after { content: counter(score); }
+.total { margin: 0; text-align: center; font-size: 2.6rem; font-weight: bold; color: #4b2a7b; }
+.total::after { content: counter(total) " ქულა"; }
+
+/* შეფასება */
+.rating { display: grid; justify-items: center; font-size: 2.2rem; color: #1b7a34; visibility: hidden; }
+.rating b { grid-area: 1 / 1; opacity: 0; }
+.page:has(.right:checked) .rating { visibility: inherit; }
+.timeout, .page .top ~ .next { visibility: hidden; margin: 0; text-align: center; }
+.timeout { color: #b3261e; font-weight: bold; }
+
+/* ტაიმერი და ავტომატური გადასვლა */
+.time::after { counter-reset: sec var(--t); content: counter(sec) " წმ"; }
+@keyframes count { from { --t: 30; } to { --t: 0; } }
+@keyframes points { from { --p: 1000; } to { --p: 0; } }
+@keyframes show { from, to { opacity: 1; } }
+@keyframes appear { to { visibility: visible; } }
+@keyframes leave { to { visibility: hidden; } }
+@keyframes lock { to { pointer-events: none; opacity: .5; } }
+
+.page:has(.pick:checked) + .page { --wait: 1.5s; animation: appear 0s var(--wait, 0s) forwards, points 30s var(--wait, 0s) linear forwards; }
+#p0:has(.pick:checked) + .page { --wait: 0s; }
+#p0:has(.pick:checked) { visibility: hidden; }
+.page:has(.pick:checked) + .page .time { animation: count 30s var(--wait) linear forwards; }
+.page:has(.pick:checked) + .page .r1 { animation: show 1s var(--wait); }
+.page:has(.pick:checked) + .page .r2 { animation: show 2s calc(var(--wait) + 1s); }
+.page:has(.pick:checked) + .page .r3 { animation: show 2s calc(var(--wait) + 3s); }
+.page:has(.pick:checked) + .page .r4 { animation: show 25s calc(var(--wait) + 5s); }
+.page:has(.pick:checked) + .page :is(.timeout, .top ~ .next) { animation: appear 0s calc(var(--wait) + 30s) forwards; }
+.page:has(.pick:checked) + .page .answer { animation: lock 0s calc(var(--wait) + 30s) forwards; }
+
+/* პასუხის შემდეგ ყველაფერი ჩერდება და 1.5 წამში გვერდი იცვლება */
+.page:has(.pick:checked) :is(.time, .rating b, .timeout, .answer) { animation-play-state: paused !important; }
+.page:has(.pick:checked) + .page:has(.pick:checked) { animation: appear 0s var(--wait) forwards, points 30s var(--wait) linear forwards, leave 0s 1.5s forwards; animation-play-state: paused, paused, running; }
+
+@media (max-width: 420px) { .page { grid-template-columns: 1fr; } .page > * { grid-column: 1; } .quiz { padding: 18px; } }
